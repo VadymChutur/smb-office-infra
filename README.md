@@ -27,6 +27,38 @@ keys and tokens are removed; public addresses use `203.0.113.0/24` (RFC 5737).
 - **Full handover:** documentation, a secrets inventory in Bitwarden,
   payment tracking and a credential-rotation checklist.
 
+## How it evolved
+
+There was no big-bang design. The infrastructure grew with the company, in
+iterations, mostly during on-site visits to connect hardware:
+
+- **Start:** one office, about 10 remote desktops, a single VPN tunnel.
+- **Growth:** a second office; VDI scaled to about 30 desktops through a golden
+  image and a template.
+- **Hardening:** a backup tunnel with failover, a two-layer kill switch,
+  encrypted storage, monitoring and alerts.
+- **Handover:** documentation, a secrets inventory and a credential-rotation
+  checklist for the client's IT specialist.
+
+Each visit also brought improvements based on what I had learned since the
+last one.
+
+### Incident: a switching loop takes the office down
+
+After an emergency near the office I came on site, checked all the hardware and
+reconnected it. The next morning the client called: nothing worked.
+
+- **Diagnosis:** I connected to the MikroTik over SSH and found a layer-2 loop.
+  A person on site had re-plugged the Wi-Fi equipment and connected the network
+  to itself.
+- **Fix:** I drove to the office and pulled the cable that closed the loop.
+- **Follow-up:** I redesigned the office network into VLANs with clear port
+  roles (AP trunks vs access ports), which is the layout in this repository.
+
+Lesson: in a small office, people on site will touch the cables. The network
+has to be designed so that the obvious mistake is hard to make and easy to
+diagnose remotely.
+
 ## Architecture
 
 ```mermaid

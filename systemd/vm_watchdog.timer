@@ -1,0 +1,12 @@
+[Unit]
+Description=Run VM Watchdog every 5 minutes
+
+[Timer]
+# First run 5 minutes after boot, then every 5 minutes after the last run
+OnBootSec=5min
+OnUnitActiveSec=5min
+# Let systemd shift the run by up to 1 minute to batch wakeups
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

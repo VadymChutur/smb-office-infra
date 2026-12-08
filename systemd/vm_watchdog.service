@@ -1,0 +1,8 @@
+[Unit]
+Description=Tailscale VM Watchdog Service
+After=network.target tailscaled.service
+Wants=tailscaled.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vm_watchdog.sh
